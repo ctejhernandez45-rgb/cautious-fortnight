@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suicide Investigation — Pattern Bank</title>
+  <style>
+    /* ── Reset & Base ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #0f1117;
+      --surface:      #1a1d27;
+      --surface2:     #22263a;
+      --border:       #2e334d;
+      --text:         #d4d8ef;
+      --muted:        #7a80a0;
+      --accent:       #4f7ef8;
+      --accent-dim:   #1e2d5e;
+      --warn:         #e8a020;
+      --warn-dim:     #3a2900;
+      --danger:       #e84040;
+      --danger-dim:   #3a0f0f;
+      --green:        #3ecf8e;
+      --green-dim:    #0e2e20;
+      --purple:       #a78bfa;
+      --purple-dim:   #1e1640;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ── Layout ────────────────────────────────────────────────────── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    header .badge {
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      padding: .25rem .55rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: .02em;
+    }
+
+    header .subtitle {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* ── Section titles ────────────────────────────────────────────── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin: 2.5rem 0 1.2rem;
+    }
+
+    .section-header h2 {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-header::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── Intro card ────────────────────────────────────────────────── */
+    .intro-card {
+      background: var(--accent-dim);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      color: #c8d8ff;
+      font-size: 0.9rem;
+    }
+
+    .intro-card strong { color: #fff; }
+
+    /* ── Trigger-word grid ─────────────────────────────────────────── */
+    .trigger-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    .trigger-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .3rem .75rem;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+      cursor: default;
+      transition: transform .15s;
+    }
+    .trigger-tag:hover { transform: translateY(-1px); }
+
+    .trigger-tag.red    { background: var(--danger-dim); border: 1px solid var(--danger);  color: #ff8080; }
+    .trigger-tag.amber  { background: var(--warn-dim);   border: 1px solid var(--warn);    color: #ffc060; }
+    .trigger-tag.green  { background: var(--green-dim);  border: 1px solid var(--green);   color: #7fe8b8; }
+    .trigger-tag.purple { background: var(--purple-dim); border: 1px solid var(--purple);  color: #c8b4ff; }
+    .trigger-tag.blue   { background: var(--accent-dim); border: 1px solid var(--accent);  color: #90b4ff; }
+
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .red    .dot { background: var(--danger); }
+    .amber  .dot { background: var(--warn); }
+    .green  .dot { background: var(--green); }
+    .purple .dot { background: var(--purple); }
+    .blue   .dot { background: var(--accent); }
+
+    /* ── Mistake cards ─────────────────────────────────────────────── */
+    .mistake-list {
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .mistake-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .mistake-card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mistake-number {
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      width: 26px; height: 26px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: .1rem;
+    }
+
+    .mistake-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .mistake-subtitle {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: .2rem;
+    }
+
+    .severity {
+      margin-left: auto;
+      padding: .2rem .6rem;
+      border-radius: 4px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .severity.critical { background: var(--danger-dim); color: var(--danger); border: 1px solid var(--danger); }
+    .severity.high     { background: var(--warn-dim);   color: var(--warn);   border: 1px solid var(--warn); }
+
+    .mistake-body {
+      padding: 1rem 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 680px) {
+      .mistake-body { grid-template-columns: 1fr; }
+      header .subtitle { display: none; }
+    }
+
+    .mistake-section-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .45rem;
+    }
+
+    .mistake-body p {
+      font-size: 0.87rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* ── Highlighted terms (inline marks) ─────────────────────────── */
+    mark.key   { background: #2a3a1a; color: #7ee870; border-radius: 3px; padding: 0 .25em; }
+    mark.err   { background: #3a1414; color: #ff7070; border-radius: 3px; padding: 0 .25em; }
+    mark.warn  { background: #3a2800; color: #ffb840; border-radius: 3px; padding: 0 .25em; }
+    mark.term  { background: #1a2a3a; color: #70b4ff; border-radius: 3px; padding: 0 .25em; font-style: italic; }
+
+    /* ── Indicators list ───────────────────────────────────────────── */
+    .indicator-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+    }
+
+    .indicator-list li {
+      font-size: 0.84rem;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: .55rem;
+    }
+
+    .indicator-list li::before {
+      content: '›';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: .05rem;
+    }
+
+    /* ── Reference table ───────────────────────────────────────────── */
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .ref-table th {
+      background: var(--surface2);
+      padding: .6rem .85rem;
+      text-align: left;
+      font-size: 0.65rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .ref-table td {
+      padding: .6rem .85rem;
+      border: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text);
+    }
+
+    .ref-table tr:nth-child(even) td { background: var(--surface); }
+    .ref-table tr:nth-child(odd)  td { background: var(--bg); }
+
+    /* ── Footer ─────────────────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="badge">Forensic</span>
+  <h1>Suicide Investigation — Pattern Bank</h1>
+  <span class="subtitle">Law Enforcement &amp; Medicolegal Reference · Investigative Errors</span>
+</header>
+
+<main>
+
+  <!-- ─── INTRO ──────────────────────────────────────────────────────── -->
+  <div class="intro-card" style="margin-top:1rem;">
+    This pattern bank catalogues the <strong>seven major investigative mistakes</strong> documented in
+    forensic literature and law-enforcement training curricula for
+    <mark class="term">equivocal death investigation</mark>. Each entry lists diagnostic
+    <mark class="key">trigger words</mark>, the specific error, and the
+    <mark class="warn">evidentiary consequence</mark> of that failure.
+    Intended for medicolegal death investigators, detectives, and forensic consultants.
+  </div>
+
+  <!-- ─── TRIGGER WORD LEGEND ────────────────────────────────────────── -->
+  <div class="section-header"><h2>Trigger-Word Legend</h2></div>
+
+  <div class="trigger-grid">
+    <span class="trigger-tag red"><span class="dot"></span>Scene Integrity</span>
+    <span class="trigger-tag red"><span class="dot"></span>Staging</span>
+    <span class="trigger-tag red"><span class="dot"></span>Undisturbed Scene</span>
+    <span class="trigger-tag red"><span class="dot"></span>Trace Evidence Lost</span>
+    <span class="trigger-tag red"><span class="dot"></span>Body Moved</span>
+    <span class="trigger-tag amber"><span class="dot"></span>Presumptive Conclusion</span>
+    <span class="trigger-tag amber"><span class="dot"></span>Obvious Suicide</span>
+    <span class="trigger-tag amber"><span class="dot"></span>No Foul Play</span>
+    <span class="trigger-tag amber"><span class="dot"></span>Quick Ruling</span>
+    <span class="trigger-tag amber"><span class="dot"></span>Witnesses Not Interviewed</span>
+    <span class="trigger-tag green"><span class="dot"></span>Psychological Autopsy</span>
+    <span class="trigger-tag green"><span class="dot"></span>Equivocal Death</span>
+    <span class="trigger-tag green"><span class="dot"></span>Manner Undetermined</span>
+    <span class="trigger-tag green"><span class="dot"></span>Behavioral History</span>
+    <span class="trigger-tag green"><span class="dot"></span>Stressor Inventory</span>
+    <span class="trigger-tag purple"><span class="dot"></span>Chain of Custody</span>
+    <span class="trigger-tag purple"><span class="dot"></span>Documentation Failure</span>
+    <span class="trigger-tag purple"><span class="dot"></span>Photo Log Missing</span>
+    <span class="trigger-tag purple"><span class="dot"></span>Sketches Absent</span>
+    <span class="trigger-tag blue"><span class="dot"></span>Wound Pattern</span>
+    <span class="trigger-tag blue"><span class="dot"></span>Gunshot Residue</span>
+    <span class="trigger-tag blue"><span class="dot"></span>Hesitation Marks</span>
+    <span class="trigger-tag blue"><span class="dot"></span>Ligature Direction</span>
+    <span class="trigger-tag blue"><span class="dot"></span>Toxicology Omitted</span>
+  </div>
+
+  <!-- ─── THE SEVEN MISTAKES ─────────────────────────────────────────── -->
+  <div class="section-header"><h2>The Seven Major Investigative Mistakes</h2></div>
+
+  <div class="mistake-list">
+
+    <!-- MISTAKE 1 -->
+    <div class="mistake-card">
+      <div class="mistake-card-header">
+        <div class="mistake-number">1</div>
+        <div>
+          <div class="mistake-title">Failure to Treat the Scene as a Homicide Until Proven Otherwise</div>
+          <div class="mistake-subtitle">Presumptive classification contaminating the investigation from the outset</div>
+        </div>
+        <span class="severity critical">Critical</span>
+      </div>
+      <div class="mistake-body">
+        <div>
+          <div class="mistake-section-label">Description</div>
+          <p>
+            Investigators arrive at a scene and immediately accept a
+            <mark class="err">presumptive conclusion</mark> of suicide based on superficial cues —
+            e.g., a note, a firearm in hand, or witness statements — without applying the
+            <mark class="term">equivocal death protocol</mark>. The scene is then processed with reduced
+            rigor, allowing a potential
+            <mark class="warn">homicide staged as suicide</mark> to go undetected.
+            The cardinal rule in medicolegal death investigation is to treat every
+            unexplained death as a <mark class="key">homicide until the evidence proves otherwise</mark>.
+          </p>
+        </div>
+        <div>
+          <div class="mistake-section-label">Key Indicators / Trigger Words</div>
+          <ul class="indicator-list">
+            <li>Scene declared <mark class="err">"obviously suicide"</mark> before autopsy</li>
+            <li><mark class="warn">Staging indicators</mark> present but not pursued</li>
+            <li>Victim found with <mark class="term">firearm in non-dominant hand</mark></li>
+            <li>Wound inconsistent with self-infliction anatomy</li>
+            <li>Note present but not authenticated via handwriting analysis</li>
+            <li><mark class="key">No homicide checklist</mark> completed at scene</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISTAKE 2 -->
+    <div class="mistake-card">
+      <div class="mistake-card-header">
+        <div class="mistake-number">2</div>
+        <div>
+          <div class="mistake-title">Inadequate Scene Documentation</div>
+          <div class="mistake-subtitle">Photographic, sketch, and narrative record failures</div>
+        </div>
+        <span class="severity critical">Critical</span>
+      </div>
+      <div class="mistake-body">
+        <div>
+          <div class="mistake-section-label">Description</div>
+          <p>
+            Poor <mark class="term">crime-scene documentation</mark> — missing photographs, absent
+            <mark class="warn">overall/midrange/close-up photo sequences</mark>, no scene sketch with
+            measurements, or incomplete narrative notes — permanently destroys the evidentiary
+            record. Once the scene is released, <mark class="err">no reconstruction is possible</mark>.
+            Documentation must capture the scene in its
+            <mark class="key">original, undisturbed state</mark> before any items are moved,
+            collected, or handled.
+          </p>
+        </div>
+        <div>
+          <div class="mistake-section-label">Key Indicators / Trigger Words</div>
+          <ul class="indicator-list">
+            <li><mark class="err">Photo log missing</mark> or incomplete photo sequence</li>
+            <li>No <mark class="term">baseline/overview photographs</mark> prior to evidence collection</li>
+            <li>Scene sketch absent or lacks north arrow, scale, measurements</li>
+            <li><mark class="warn">Body position and lividity</mark> not photographed in situ</li>
+            <li>Wound photographs taken only post-autopsy</li>
+            <li>No <mark class="key">video walkthrough</mark> of scene</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISTAKE 3 -->
+    <div class="mistake-card">
+      <div class="mistake-card-header">
+        <div class="mistake-number">3</div>
+        <div>
+          <div class="mistake-title">Failure to Conduct a Thorough Psychological Autopsy</div>
+          <div class="mistake-subtitle">Omitting behavioral, psychiatric, and social history reconstruction</div>
+        </div>
+        <span class="severity high">High</span>
+      </div>
+      <div class="mistake-body">
+        <div>
+          <div class="mistake-section-label">Description</div>
+          <p>
+            A <mark class="term">psychological autopsy</mark> reconstructs the decedent's
+            mental state, behavioral history, and precipitating stressors
+            in the weeks before death. Skipping this step means
+            <mark class="err">intent cannot be established</mark> and equivocal cases
+            remain ambiguous. Investigators must gather a
+            <mark class="key">stressor inventory</mark> — financial, relational, occupational,
+            and medical — and review <mark class="warn">prior ideation, attempts, and mental health records</mark>.
+          </p>
+        </div>
+        <div>
+          <div class="mistake-section-label">Key Indicators / Trigger Words</div>
+          <ul class="indicator-list">
+            <li>No <mark class="term">psychological autopsy</mark> form completed</li>
+            <li>Family and close contacts <mark class="err">not interviewed</mark></li>
+            <li>Mental health treatment history <mark class="warn">not subpoenaed</mark></li>
+            <li>No review of prior <mark class="key">ideation or attempt history</mark></li>
+            <li>Social media and communications not examined</li>
+            <li><mark class="warn">Stressor timeline</mark> absent from case file</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISTAKE 4 -->
+    <div class="mistake-card">
+      <div class="mistake-card-header">
+        <div class="mistake-number">4</div>
+        <div>
+          <div class="mistake-title">Misinterpretation or Neglect of Physical Evidence</div>
+          <div class="mistake-subtitle">Wound patterns, GSR, ligature marks, and trace evidence errors</div>
+        </div>
+        <span class="severity critical">Critical</span>
+      </div>
+      <div class="mistake-body">
+        <div>
+          <div class="mistake-section-label">Description</div>
+          <p>
+            Physical evidence is misread, overlooked, or not collected.
+            Common failures include not swabbing for
+            <mark class="term">gunshot residue (GSR)</mark> on both hands,
+            failing to recognize <mark class="warn">defensive wounds</mark>,
+            not documenting <mark class="key">hesitation marks</mark> or their
+            absence, misidentifying <mark class="err">ligature directionality</mark>
+            inconsistent with a hanging mechanism, and not preserving
+            <mark class="term">trace evidence</mark> under fingernails or on clothing.
+          </p>
+        </div>
+        <div>
+          <div class="mistake-section-label">Key Indicators / Trigger Words</div>
+          <ul class="indicator-list">
+            <li><mark class="err">GSR not collected</mark> or collected post-transport</li>
+            <li><mark class="warn">Wound entry/exit geometry</mark> inconsistent with self-infliction</li>
+            <li><mark class="key">Contact stippling</mark> vs. intermediate range not assessed</li>
+            <li>Ligature mark direction <mark class="term">inconsistent with drop</mark></li>
+            <li>Hesitation marks absent in <mark class="warn">sharp-force cases</mark></li>
+            <li>Fingernail scrapings and clothing trace not collected</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISTAKE 5 -->
+    <div class="mistake-card">
+      <div class="mistake-card-header">
+        <div class="mistake-number">5</div>
+        <div>
+          <div class="mistake-title">Failure to Properly Interview Witnesses and Next of Kin</div>
+          <div class="mistake-subtitle">Incomplete canvass and non-standardized witness statements</div>
+        </div>
+        <span class="severity high">High</span>
+      </div>
+      <div class="mistake-body">
+        <div>
+          <div class="mistake-section-label">Description</div>
+          <p>
+            Witness statements are taken informally, not recorded, or
+            <mark class="err">never obtained at all</mark>. First responders who
+            moved the body or altered the scene are not formally interviewed.
+            Next of kin emotional distress is used to justify not taking a
+            <mark class="warn">full statement</mark>. Without structured interviews,
+            crucial <mark class="key">timeline inconsistencies</mark> and
+            behavioral anomalies remain undiscovered. Every person present at,
+            or aware of, the death should be treated as a potential
+            <mark class="term">material witness</mark>.
+          </p>
+        </div>
+        <div>
+          <div class="mistake-section-label">Key Indicators / Trigger Words</div>
+          <ul class="indicator-list">
+            <li>Witness statements <mark class="err">handwritten summary only</mark>, not recorded</li>
+            <li>Person who found body <mark class="warn">not re-interviewed</mark> after scene review</li>
+            <li>First-responder alteration of scene <mark class="key">not documented</mark></li>
+            <li><mark class="term">Timeline discrepancies</mark> in witness accounts not pursued</li>
+            <li>No canvas of neighbors or building occupants</li>
+            <li>Digital communications (calls, texts) <mark class="warn">not subpoenaed</mark></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISTAKE 6 -->
+    <div class="mistake-card">
+      <div class="mistake-card-header">
+        <div class="mistake-number">6</div>
+        <div>
+          <div class="mistake-title">Neglecting Toxicology and Complete Autopsy Findings</div>
+          <div class="mistake-subtitle">Incomplete postmortem workup excluding chemical and histological analysis</div>
+        </div>
+        <span class="severity critical">Critical</span>
+      </div>
+      <div class="mistake-body">
+        <div>
+          <div class="mistake-section-label">Description</div>
+          <p>
+            A <mark class="term">comprehensive toxicology panel</mark> is not ordered,
+            or results are not factored into the <mark class="warn">manner-of-death determination</mark>.
+            Ancillary postmortem tests — histology, vitreous chemistry,
+            <mark class="key">postmortem redistribution</mark> consideration,
+            or microbiology — are omitted. Toxicology can reveal
+            <mark class="err">incapacitating substances</mark> administered by a third party,
+            or reframe an apparent overdose as an accidental death.
+            An incomplete autopsy is an <mark class="term">irreversible evidentiary loss</mark>.
+          </p>
+        </div>
+        <div>
+          <div class="mistake-section-label">Key Indicators / Trigger Words</div>
+          <ul class="indicator-list">
+            <li><mark class="err">Toxicology omitted</mark> or limited to basic screen</li>
+            <li>No <mark class="term">vitreous humor</mark> sampling for glucose/electrolytes</li>
+            <li><mark class="warn">Postmortem redistribution</mark> not considered in blood levels</li>
+            <li>Histology slides <mark class="key">not retained</mark> for re-examination</li>
+            <li>Scene drug paraphernalia not cross-referenced with tox results</li>
+            <li>Prescription history <mark class="warn">not compared</mark> to detected substances</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISTAKE 7 -->
+    <div class="mistake-card">
+      <div class="mistake-card-header">
+        <div class="mistake-number">7</div>
+        <div>
+          <div class="mistake-title">Failure to Recognize Scene Staging</div>
+          <div class="mistake-subtitle">Missing indicators of post-mortem manipulation to simulate self-inflicted death</div>
+        </div>
+        <span class="severity critical">Critical</span>
+      </div>
+      <div class="mistake-body">
+        <div>
+          <div class="mistake-section-label">Description</div>
+          <p>
+            <mark class="term">Scene staging</mark> — deliberate alteration of a crime scene
+            to mislead investigators — is missed because the investigator
+            does not systematically compare the
+            <mark class="warn">physical evidence with wound mechanics</mark>.
+            Classic staging failures include: accepting a
+            <mark class="err">suicide note without authentication</mark>,
+            not questioning whether the decedent could anatomically
+            have self-inflicted the wound, ignoring
+            <mark class="key">blood spatter inconsistencies</mark>,
+            and failing to detect <mark class="term">postmortem artifact</mark>
+            vs. antemortem injury.
+          </p>
+        </div>
+        <div>
+          <div class="mistake-section-label">Key Indicators / Trigger Words</div>
+          <ul class="indicator-list">
+            <li><mark class="term">Suicide note</mark> not submitted for questioned document examination</li>
+            <li><mark class="warn">Blood spatter</mark> pattern inconsistent with stated body position</li>
+            <li>Wound location anatomically <mark class="err">inaccessible</mark> to decedent's own hand</li>
+            <li><mark class="key">Postmortem lividity</mark> inconsistent with final body position</li>
+            <li>Evidence of <mark class="warn">forced entry or struggle</mark> not pursued</li>
+            <li>Weapon placement inconsistent with <mark class="term">gravity and wound trajectory</mark></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.mistake-list -->
+
+  <!-- ─── QUICK REFERENCE TABLE ──────────────────────────────────────── -->
+  <div class="section-header"><h2>Quick Reference — Mistake × Evidence Domain</h2></div>
+
+  <table class="ref-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Mistake</th>
+        <th>Primary Evidence Domain</th>
+        <th>Severity</th>
+        <th>Corrective Protocol</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Scene not treated as homicide</td>
+        <td>Scene management / classification</td>
+        <td><mark class="err">Critical</mark></td>
+        <td>Equivocal death protocol; homicide checklist</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Inadequate documentation</td>
+        <td>Photography, sketching, narrative</td>
+        <td><mark class="err">Critical</mark></td>
+        <td>3-tier photo sequence; scaled sketch; written log</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>No psychological autopsy</td>
+        <td>Behavioral / psychological history</td>
+        <td><mark class="warn">High</mark></td>
+        <td>Standardized NASH/EQUIVOCAL form; collateral interviews</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Physical evidence misread / uncollected</td>
+        <td>Wound, GSR, trace, ligature</td>
+        <td><mark class="err">Critical</mark></td>
+        <td>GSR protocol; wound-pattern analysis; trace collection SOP</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Witness interviews inadequate</td>
+        <td>Testimonial / digital communications</td>
+        <td><mark class="warn">High</mark></td>
+        <td>Recorded statements; full canvass; timeline reconciliation</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Toxicology / autopsy incomplete</td>
+        <td>Postmortem chemistry / histology</td>
+        <td><mark class="err">Critical</mark></td>
+        <td>Comprehensive tox panel; vitreous sampling; tissue retention</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>Scene staging undetected</td>
+        <td>Blood spatter, note authentication, lividity</td>
+        <td><mark class="err">Critical</mark></td>
+        <td>Spatter reconstruction; QDE for notes; lividity mapping</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ─── GLOSSARY ───────────────────────────────────────────────────── -->
+  <div class="section-header"><h2>Key Terms</h2></div>
+
+  <div class="trigger-grid" style="gap:.6rem;">
+    <span class="trigger-tag blue"><span class="dot"></span>Equivocal Death — manner uncertain; requires full investigation</span>
+    <span class="trigger-tag blue"><span class="dot"></span>NASH — Natural / Accident / Suicide / Homicide classification system</span>
+    <span class="trigger-tag green"><span class="dot"></span>Psychological Autopsy — retrospective mental-state reconstruction</span>
+    <span class="trigger-tag green"><span class="dot"></span>Stressor Inventory — catalogue of precipitating life events</span>
+    <span class="trigger-tag purple"><span class="dot"></span>Chain of Custody — documented evidence handling sequence</span>
+    <span class="trigger-tag purple"><span class="dot"></span>QDE — Questioned Document Examination (note authentication)</span>
+    <span class="trigger-tag red"><span class="dot"></span>Staging — deliberate post-mortem scene alteration</span>
+    <span class="trigger-tag red"><span class="dot"></span>Postmortem Lividity — fixed blood pooling indicating final position</span>
+    <span class="trigger-tag amber"><span class="dot"></span>GSR — Gunshot Residue; indicates firearm discharge proximity</span>
+    <span class="trigger-tag amber"><span class="dot"></span>Postmortem Redistribution — drug/toxin migration after death</span>
+  </div>
+
+</main>
+
+<footer>
+  Forensic reference — Law enforcement &amp; medicolegal training use only ·
+  Pattern Bank v1.0 · Sources: Vernon Geberth <em>Practical Homicide Investigation</em>;
+  ABMDI Death Investigation Standards; DiMaio &amp; DiMaio <em>Gunshot Wounds</em>
+</footer>
+
+</body>
+</html>
